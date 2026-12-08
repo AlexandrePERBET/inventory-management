@@ -125,7 +125,7 @@ export default {
   display: flex;
   flex-direction: column;
   background: var(--sidebar-bg);
-  border-right: 1px solid var(--color-border);
+  border-right: 1px solid var(--sidebar-border);
   transition: width var(--duration) var(--ease), transform var(--duration) var(--ease);
 }
 .sidebar.is-collapsed { width: var(--sidebar-w-collapsed); }
@@ -136,7 +136,7 @@ export default {
   gap: var(--space-3);
   height: var(--topbar-h);
   padding: 0 var(--space-4);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--sidebar-border);
   flex-shrink: 0;
 }
 .brand-mark {
@@ -146,14 +146,15 @@ export default {
   display: grid;
   place-items: center;
   border-radius: var(--radius-md);
-  background: var(--color-text);
-  color: var(--color-surface);
+  /* Navy would vanish on the navy sidebar, so the mark is a white tile with a navy glyph */
+  background: var(--sidebar-text-active);
+  color: var(--sidebar-bg);
   font-weight: 700;
 }
 .brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .brand-name {
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--sidebar-text-active);
   letter-spacing: -0.025em;
   white-space: nowrap;
   overflow: hidden;
@@ -161,7 +162,7 @@ export default {
 }
 .brand-subtitle {
   font-size: var(--text-xs);
-  color: var(--color-text-muted);
+  color: var(--sidebar-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -176,6 +177,7 @@ export default {
   gap: var(--space-1);
 }
 .nav-item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -189,14 +191,26 @@ export default {
 }
 .nav-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav-item:hover { background: var(--sidebar-item-hover); color: var(--sidebar-text-active); }
-/* Transparent outline (not "none") so forced-colors / Windows High Contrast still draws a ring */
-.nav-item:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus-ring); }
+/* Transparent outline (not "none") so forced-colors / Windows High Contrast still draws a ring.
+   The default blue focus ring is too faint on navy, so the sidebar uses a white ring. */
+.nav-item:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: 0 0 0 2px var(--sidebar-text-active); }
 .nav-item.is-active { background: var(--sidebar-item-active); color: var(--sidebar-item-active-text); font-weight: 600; }
+/* 3px brand-red indicator bar on the active item */
+.nav-item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--sidebar-indicator);
+}
 .nav-icon { flex-shrink: 0; }
 
 .sidebar-footer {
   padding: var(--space-3);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--sidebar-border);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -210,14 +224,14 @@ export default {
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--color-text-muted);
+  color: var(--sidebar-text-muted);
   font: inherit;
   cursor: pointer;
   transition: background var(--duration) var(--ease), color var(--duration) var(--ease);
 }
 .collapse-btn svg { transition: transform var(--duration) var(--ease); flex-shrink: 0; }
-.collapse-btn:hover { background: var(--sidebar-item-hover); color: var(--color-text); }
-.collapse-btn:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus-ring); }
+.collapse-btn:hover { background: var(--sidebar-item-hover); color: var(--sidebar-text-active); }
+.collapse-btn:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: 0 0 0 2px var(--sidebar-text-active); }
 
 .sidebar-backdrop { display: none; }
 

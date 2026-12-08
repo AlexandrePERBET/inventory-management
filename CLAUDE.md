@@ -70,8 +70,11 @@ npm install && npm run dev
 - Styles: `client/src/App.vue`
 
 ## Design System
-- Colors: Slate/gray (#0f172a, #64748b, #e2e8f0)
-- Status: green/blue/yellow/red
+- Colors: Alstom-inspired palette, defined only in `client/src/styles/tokens.css`. Use tokens, not hex values.
+  - Brand navy `#1E3246` (text, primary actions, sidebar), brand red `#DC3223` (small highlights only)
+  - Values come from a public third-party listing, not Alstom's official brand book. No Alstom name or logo (public repo).
+- Charts: `--chart-1..4` in fixed order. Never use brand red as a series.
+- Status: green/blue/yellow/red via `--color-success|info|warning|danger*`
 - Charts: Custom SVG, CSS Grid for layouts
 - No emojis in UI
 

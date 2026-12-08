@@ -1,20 +1,31 @@
-/* Design tokens. Palette mapped to the app's existing slate + blue colors. */
+/* Design tokens, following the Alstom visual identity.
+   Brand values come from a public third-party listing (brandcolorcode.com/alstom),
+   not from Alstom's official brand book: navy #1E3246, red #DC3223.
+   No Alstom name or logo is used, because this repository is public. */
 :root {
-  /* Neutrals (slate) */
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-border-strong: #cbd5e1;
-  --color-text: #0f172a;
-  --color-text-secondary: #334155;
-  --color-text-muted: #64748b;
-  --color-text-subtle: #475569;
+  /* Brand */
+  --brand-navy: #1e3246;
+  --brand-navy-hover: #15243a;
+  --brand-red: #dc3223;
 
-  /* Accent and status */
-  --color-accent: #2563eb;
-  --color-accent-hover: #1d4ed8;
-  --color-accent-soft: #eff6ff;
+  /* Neutrals (cool greys tinted toward the brand navy) */
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #edf1f4;
+  --color-border: #dce2e8;
+  --color-border-strong: #c2ccd6;
+  --color-text: #1e3246;
+  --color-text-secondary: #33475b;
+  --color-text-muted: #5b6b7b;
+  --color-text-subtle: #44566a;
+
+  /* Accent: brand navy drives primary actions and selection.
+     Brand red is kept for small highlights (active indicators), because
+     red is also the danger status colour and must stay readable as such. */
+  --color-accent: var(--brand-navy);
+  --color-accent-hover: var(--brand-navy-hover);
+  --color-accent-soft: #e8eef4;
+  --color-highlight: var(--brand-red);
   --color-success: #059669;
   --color-success-soft: #d1fae5;
   --color-success-text: #065f46;
@@ -25,19 +36,34 @@
   --color-danger-soft: #fecaca;
   --color-danger-text: #991b1b;
   --color-danger-bg: #fef2f2;
-  --color-info: #2563eb;
-  --color-info-soft: #dbeafe;
-  --color-info-text: #1e40af;
-  --color-neutral-soft: #e0e7ff;
-  --color-neutral-text: #3730a3;
+  --color-info: #2f6aa3;
+  --color-info-soft: #dde8f3;
+  --color-info-text: #1f4a75;
+  --color-neutral-soft: #e8eef4;
+  --color-neutral-text: #1e3246;
 
-  /* Sidebar */
-  --sidebar-bg: #ffffff;
-  --sidebar-text: #475569;
-  --sidebar-text-active: #0f172a;
-  --sidebar-item-hover: #f1f5f9;
-  --sidebar-item-active: #eff6ff;
-  --sidebar-item-active-text: #1d4ed8;
+  /* Chart series, in fixed order (never cycled). Series 1 is a lighter,
+     more saturated derivative of the brand navy: the navy itself fails the
+     chart lightness and chroma checks. Red is left out on purpose, since it is
+     reserved for danger status. Passes the dataviz validator on white
+     (lightness, chroma, CVD separation, contrast). */
+  --chart-1: #2f6aa3;
+  --chart-2: #b07a12;
+  --chart-3: #0e8a7a;
+  --chart-4: #8a5cc2;
+  --chart-grid: #e6eaef;
+  --chart-axis: #5b6b7b;
+
+  /* Sidebar: dark brand navy with a red active indicator */
+  --sidebar-bg: var(--brand-navy);
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-text: #b6c2ce;
+  --sidebar-text-muted: #8496a8;
+  --sidebar-text-active: #ffffff;
+  --sidebar-item-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-item-active: rgba(255, 255, 255, 0.1);
+  --sidebar-item-active-text: #ffffff;
+  --sidebar-indicator: var(--brand-red);
 
   /* Spacing: 4px base */
   --space-1: 0.25rem;
@@ -67,10 +93,10 @@
   --text-3xl: 1.875rem;
 
   /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
-  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
+  --shadow-sm: 0 1px 2px rgba(30, 50, 70, 0.05);
+  --shadow-md: 0 4px 12px rgba(30, 50, 70, 0.08);
+  --shadow-lg: 0 12px 32px rgba(30, 50, 70, 0.12);
+  --focus-ring: 0 0 0 3px rgba(47, 106, 163, 0.4);
 
   /* Layout */
   --sidebar-w: 248px;
