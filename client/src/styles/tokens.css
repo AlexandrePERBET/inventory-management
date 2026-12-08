@@ -1,0 +1,123 @@
+/* Design tokens, following the Alstom visual identity.
+   Brand values come from a public third-party listing (brandcolorcode.com/alstom),
+   not from Alstom's official brand book: navy #1E3246, red #DC3223.
+   No Alstom name or logo is used, because this repository is public. */
+:root {
+  /* Brand */
+  --brand-navy: #1e3246;
+  --brand-navy-hover: #15243a;
+  --brand-red: #dc3223;
+
+  /* Neutrals (cool greys tinted toward the brand navy) */
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #edf1f4;
+  --color-border: #dce2e8;
+  --color-border-strong: #c2ccd6;
+  --color-text: #1e3246;
+  --color-text-secondary: #33475b;
+  --color-text-muted: #5b6b7b;
+  --color-text-subtle: #44566a;
+
+  /* Accent: brand navy drives primary actions and selection.
+     Brand red is kept for small highlights (active indicators), because
+     red is also the danger status colour and must stay readable as such. */
+  --color-accent: var(--brand-navy);
+  --color-accent-hover: var(--brand-navy-hover);
+  --color-accent-soft: #e8eef4;
+  --color-highlight: var(--brand-red);
+  --color-success: #059669;
+  --color-success-soft: #d1fae5;
+  --color-success-text: #065f46;
+  --color-warning: #ea580c;
+  --color-warning-soft: #fed7aa;
+  --color-warning-text: #92400e;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fecaca;
+  --color-danger-text: #991b1b;
+  --color-danger-bg: #fef2f2;
+  --color-info: #2f6aa3;
+  --color-info-soft: #dde8f3;
+  --color-info-text: #1f4a75;
+  --color-neutral-soft: #e8eef4;
+  --color-neutral-text: #1e3246;
+
+  /* Chart series, in fixed order (never cycled). Series 1 is a lighter,
+     more saturated derivative of the brand navy: the navy itself fails the
+     chart lightness and chroma checks. Red is left out on purpose, since it is
+     reserved for danger status. Passes the dataviz validator on white
+     (lightness, chroma, CVD separation, contrast). */
+  --chart-1: #2f6aa3;
+  --chart-2: #b07a12;
+  --chart-3: #0e8a7a;
+  --chart-4: #8a5cc2;
+  --chart-grid: #e6eaef;
+  --chart-axis: #5b6b7b;
+
+  /* Sidebar: dark brand navy with a red active indicator */
+  --sidebar-bg: var(--brand-navy);
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-text: #b6c2ce;
+  --sidebar-text-muted: #8496a8;
+  --sidebar-text-active: #ffffff;
+  --sidebar-item-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-item-active: rgba(255, 255, 255, 0.1);
+  --sidebar-item-active-text: #ffffff;
+  --sidebar-indicator: var(--brand-red);
+
+  /* Spacing: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* Typography (system stack first; Inter was never loaded) */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(30, 50, 70, 0.05);
+  --shadow-md: 0 4px 12px rgba(30, 50, 70, 0.08);
+  --shadow-lg: 0 12px 32px rgba(30, 50, 70, 0.12);
+  --focus-ring: 0 0 0 3px rgba(47, 106, 163, 0.4);
+
+  /* Layout */
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 72px;
+  --topbar-h: 56px;
+  --content-max-w: 1440px;
+
+  /* Motion */
+  --duration: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* z-index ladder (existing modals use 2000 and stay above) */
+  --z-sticky: 20;
+  --z-topbar: 30;
+  --z-sidebar: 40;
+  --z-backdrop: 45;
+  --z-drawer: 50;
+  --z-dropdown: 60;
+  --z-modal: 2000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0ms; }
+}
