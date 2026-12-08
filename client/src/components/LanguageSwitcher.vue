@@ -113,6 +113,18 @@ const selectLanguage = (locale) => {
   border-color: #cbd5e1;
 }
 
+@media (max-width: 639px) {
+  .language-button {
+    padding: 0.5rem;
+    min-height: 44px;
+  }
+
+  .language-label,
+  .language-button .chevron {
+    display: none;
+  }
+}
+
 .globe-icon {
   color: #64748b;
   flex-shrink: 0;
@@ -141,7 +153,7 @@ const selectLanguage = (locale) => {
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
+  z-index: var(--z-dropdown);
   overflow: hidden;
 }
 

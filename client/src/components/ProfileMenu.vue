@@ -158,6 +158,20 @@ const handleLogout = () => {
   color: #0f172a;
 }
 
+@media (max-width: 639px) {
+  .profile-name,
+  .chevron {
+    display: none;
+  }
+
+  .profile-button {
+    padding: 0.25rem;
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+
 .chevron {
   color: #64748b;
   transition: transform 0.2s ease;
@@ -172,11 +186,12 @@ const handleLogout = () => {
   top: calc(100% + 0.5rem);
   right: 0;
   min-width: 280px;
+  max-width: calc(100vw - 2rem);
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
+  z-index: var(--z-dropdown);
   overflow: hidden;
 }
 

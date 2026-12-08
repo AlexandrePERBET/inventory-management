@@ -1,0 +1,100 @@
+/*
+ * App shell layout - TEMPLATE. Requires tokens.css.
+ * Sidebar on the left (fixed), main column on the right with a sticky topbar.
+ * Below 1024px the sidebar becomes an off-canvas drawer.
+ */
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-main {
+  margin-left: var(--sidebar-w);
+  min-width: 0; /* lets wide tables scroll inside cards instead of stretching the page */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left var(--duration) var(--ease);
+}
+
+.app-shell.is-collapsed .app-main {
+  margin-left: var(--sidebar-w-collapsed);
+}
+
+/* Topbar */
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-8);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-topbar-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.app-topbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Content */
+.app-content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max-w);
+  margin: 0 auto;
+  padding: var(--space-8);
+  box-sizing: border-box;
+}
+
+/* Icon button (topbar, sidebar toggles) */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+.icon-btn:hover { background: var(--color-surface-muted); color: var(--color-text); }
+/* Transparent outline (not "none") so forced-colors / Windows High Contrast still draws a ring */
+.icon-btn:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus-ring); }
+
+.sidebar-toggle-mobile { display: none; }
+
+/* Drawer mode */
+@media (max-width: 1023px) {
+  .app-main,
+  .app-shell.is-collapsed .app-main {
+    margin-left: 0;
+  }
+  .sidebar-toggle-mobile { display: inline-grid; }
+  .app-topbar { padding: 0 var(--space-4); }
+  .app-content { padding: var(--space-4); }
+}
